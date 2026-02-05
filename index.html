@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Tania ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+#fx{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+}
+
+.container{ z-index:2; padding:18px; }
+
+button{
+  font-size:20px;
+  padding:12px 28px;
+  margin:10px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+#yesBtn{ background:#ff2e63; color:#fff; }
+#noBtn{ background:#ddd; color:#000; position:absolute; }
+
+.ah-title{
+  font-size:34px;
+  font-weight:800;
+  letter-spacing:2px;
+  animation: glow 1.8s ease-in-out infinite;
+}
+
+@keyframes glow{
+  0%,100%{ text-shadow:0 0 10px #fff, 0 0 25px #ff2e63; }
+  50%{ text-shadow:0 0 18px #fff, 0 0 40px #ff2e63; }
+}
+
+img{
+  width:240px;
+  border-radius:16px;
+  margin-top:14px;
+  box-shadow:0 0 24px rgba(0,0,0,.3);
+}
+
+iframe{ display:none; } /* hidden background music */
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background music (Indila – Love Story) -->
+<iframe
+  id="bgMusic"
+  src="https://www.youtube.com/embed/DF3XjEhJ40Y?autoplay=1&mute=1&loop=1&playlist=DF3XjEhJ40Y"
+  allow="autoplay"
+></iframe>
+
+<canvas id="fx"></canvas>
+
+<div class="container" id="content">
+  <h1>Tania, Will you be my Valentine? ❤️</h1>
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 😢</button>
+</div>
+
+<script>
+/* NO button runs away */
+const noBtn=document.getElementById("noBtn");
+noBtn.onmouseover=noBtn.ontouchstart=()=>{
+  noBtn.style.left=Math.random()*(innerWidth-noBtn.clientWidth)+"px";
+  noBtn.style.top=Math.random()*(innerHeight-noBtn.clientHeight)+"px";
+};
+
+/* Fireworks */
+const canvas=document.getElementById("fx");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth; canvas.height=innerHeight;
+onresize=()=>{canvas.width=innerWidth; canvas.height=innerHeight;}
+
+const colors=["#ff2e63","#ff4f81","#ffd166","#ffb703"];
+let p=[];
+function burst(x,y){
+  for(let i=0;i<120;i++){
+    const a=Math.random()*Math.PI*2;
+    const s=2+Math.random()*6;
+    p.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:80,c:colors[Math.random()*colors.length|0]});
+  }
+}
+(function loop(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  p=p.filter(e=>e.l--);
+  p.forEach(e=>{
+    e.x+=e.vx; e.y+=e.vy; e.vy+=0.04;
+    ctx.globalAlpha=e.l/80;
+    ctx.fillStyle=e.c;
+    ctx.beginPath(); ctx.arc(e.x,e.y,2,0,6.28); ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  requestAnimationFrame(loop);
+})();
+
+/* YES click */
+document.getElementById("yesBtn").onclick=()=>{
+  // 🔊 unmute music
+  const music=document.getElementById("bgMusic");
+  music.src = music.src.replace("mute=1","mute=0");
+
+  burst(innerWidth/2, innerHeight/3);
+
+  document.getElementById("content").innerHTML=`
+    <div class="ah-title">AH 🖤 TANIA</div>
+    <h1>THANK YOU LOVE FOR SAYING YES ❤️</h1>
+    <h2>I LOVE YOU BABY GIRL 💘</h2>
+    <img src="https://drive.google.com/uc?export=download&id=1G1XygDJmGALwkbbgBE8J84W-YDt7KB42">
+    <p style="font-size:21px;margin-top:12px;">
+      TUMI AMAR ONEK SHOKHER KUJE PAWA EKH PROJAPOTIR NIL 💙
+    </p>
+    <h2>I love you forever 😘</h2>
+  `;
+};
+</script>
+
+</body>
+</html>
